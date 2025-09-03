@@ -1,0 +1,34 @@
+[[servers]]
+host = "openldap"
+port = 389
+use_ssl = false
+start_tls = false
+ssl_skip_verify = true
+
+bind_dn = "cn=admin,dc=example,dc=org"
+bind_password = "adminpass"
+
+# ➜ OBLIGATOIRE: au NIVEAU SERVEUR (v12)
+search_filter = "(uid=%s)"
+search_base_dns = ["ou=people,dc=example,dc=org"]
+
+[servers.attributes]
+name = "cn"
+surname = "sn"
+username = "uid"
+member_of = "memberOf"
+email = "mail"
+
+[servers.group_search]
+search_filter = "(objectClass=groupOfUniqueNames)"
+search_base_dns = ["ou=groups,dc=example,dc=org"]
+group_attr = "cn"
+member_attr = "uniqueMember"
+
+[[servers.group_mappings]]
+group_dn = "cn=grafana-admins,ou=groups,dc=example,dc=org"
+org_role = "Admin"
+
+[[servers.group_mappings]]
+group_dn = "*"
+org_role = "Viewer"

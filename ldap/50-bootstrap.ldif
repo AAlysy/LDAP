@@ -1,0 +1,28 @@
+dn: ou=people,dc=example,dc=org
+objectClass: organizationalUnit
+ou: people
+
+dn: ou=groups,dc=example,dc=org
+objectClass: organizationalUnit
+ou: groups
+
+dn: uid=alice,ou=people,dc=example,dc=org
+objectClass: inetOrgPerson
+cn: Alice
+sn: Liddell
+uid: alice
+mail: alice@example.org
+userPassword: alice123
+
+dn: uid=bob,ou=people,dc=example,dc=org
+objectClass: inetOrgPerson
+cn: Bob
+sn: Builder
+uid: bob
+mail: bob@example.org
+userPassword: bob123
+
+dn: cn=grafana-admins,ou=groups,dc=example,dc=org
+objectClass: groupOfUniqueNames
+cn: grafana-admins
+uniqueMember: uid=alice,ou=people,dc=example,dc=org
